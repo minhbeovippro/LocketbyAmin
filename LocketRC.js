@@ -417,10 +417,15 @@ if (ua.includes("Locket")) {
         }),
         qr_code_config: JSON.stringify({ profile_enabled: true, scanning_enabled: true }),
         save_qr_profile_menu: "true",
-        birthday_feature_config: JSON.stringify({ profile_menu: true, prompt_interval: 1209600, show_frame: true }),
-        calendar_friend_birthdays: JSON.stringify({ fetching: true, calendar_display: true, feature_popup: true, settings_visibility_toggle_enabled: true, fetch_ttl_seconds: 86400 }),
         custom_profile_pics: "true",
-        profile_menu_v2_enabled: "true"
+        profile_menu_v2_enabled: "true",
+        calendar_friend_birthdays: JSON.stringify({
+            fetching: true,
+            calendar_display: true,
+            feature_popup: true,
+            settings_visibility_toggle_enabled: true,
+            fetch_ttl_seconds: 86400
+        })
     });
     
     // ============================================================
@@ -429,10 +434,8 @@ if (ua.includes("Locket")) {
     Object.assign(obj.entries, {
         cdn_domain_replacements: JSON.stringify({ "firebasestorage.googleapis.com": "cdn.locketcamera.com" }),
         cdn_domain_replacements_video: "true",
-        functions_domains: JSON.stringify(["https://api.locketcamera.com", "https://us-central1-locket-4252a.cloudfunctions.net"]),
         storage_bucket: "gs://locket-img",
         storage_bucket_video: "gs://locket-video",
-        camera_filter_storage_bucket: "gs://locket-filters",
         image_cache_max_age_sec: "315360000",
         image_cache_max_size: "800000000",
         history_cache_age_days: "3650",
@@ -468,7 +471,6 @@ if (ua.includes("Locket")) {
         share_history_prompt_enabled: "false",
         use_thumbnails_for_sharing: "true",
         use_thumbnails_in_timeline: "true",
-        upload_use_webp_thumbnails: "true",
         persist_onboarding_step: "true",
         onboarding_contact_permission_step: "true",
         preload_history_moments: "true",
@@ -608,3 +610,4 @@ if (ua.includes("Locket")) {
     });
 }
 $done({ body: JSON.stringify(obj) });
+

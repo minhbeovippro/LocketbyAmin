@@ -760,6 +760,7 @@ if (ua.includes("Locket")) {
         rollcall_profile_button: "true",
         rollcall_prompt_export_after_share: "true",
         rollcall_confirm_skip_tagging: "true",
+        rollcall_skip: "true",
         rollcall_tap_to_tag_enabled: "true",
         chat_translation_enabled: "true",
         audience_selection_enabled: "true",

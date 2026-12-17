@@ -180,9 +180,6 @@ if (ua.includes("Locket")) {
             username_suggestions: "enabled",
             usernameSuggestions: "enabled",
             create_filter: "disabled",
-            rollcall_memories:"enabled",
-            rollcall_memories_streaks_enabled: "true",
-            rollcall_profile_memories_enabled: "true"
         }),
         feature_gates_override: JSON.stringify({
             camera_styles: true,
@@ -327,9 +324,6 @@ if (ua.includes("Locket")) {
             userDataExport: "enabled",
             username_suggestions: "enabled",
             usernameSuggestions: "enabled",
-            rollcall_memories:"enabled",
-            rollcall_memories_streaks_enabled: "true",
-            rollcall_profile_memories_enabled: "true",
         }),
         upsell_features: JSON.stringify({
             app_icon_picker: true,
@@ -407,7 +401,7 @@ if (ua.includes("Locket")) {
         lunar_new_year_app_icon_enabled: "true",
         year_of_the_horse_icon_enabled: "true"
     });
-    
+
     // ============================================================
     // 2. CHẶN QUẢNG CÁO & TẮT TRACKING (SENTRY)
     // ============================================================
@@ -428,15 +422,15 @@ if (ua.includes("Locket")) {
         sentry_trace_sample_rate: "0",
         sentry_profiles_sample_rate: "0"
     });
-    
+
     // ============================================================
     // 3. CAMERA, VIDEO, FILTERS & UPLOAD QUALITY (60.0s)
     // ============================================================
-    var MY_VIDEO_DURATION = 60.0;
-    var MAX_UPLOAD_BYTES = 104857600;
-    var durationStr = String(MY_VIDEO_DURATION);
-    
-    var cameraConfig = {
+    const MY_VIDEO_DURATION = 60.0;
+    const MAX_UPLOAD_BYTES = 104857600;
+    const durationStr = String(MY_VIDEO_DURATION);
+
+    const cameraConfig = {
         max_duration: MY_VIDEO_DURATION,
         gold_max_duration: MY_VIDEO_DURATION,
         video_max_duration: MY_VIDEO_DURATION,
@@ -458,8 +452,8 @@ if (ua.includes("Locket")) {
         sound_enabled: true,
         quality_mbps: 0.8
     };
-    
-    var cameraRollConfig = {
+
+    const cameraRollConfig = {
         max_duration: MY_VIDEO_DURATION,
         gold_max_duration: MY_VIDEO_DURATION,
         video_max_duration: MY_VIDEO_DURATION,
@@ -471,8 +465,8 @@ if (ua.includes("Locket")) {
         quality_mbps: 1.0,
         flash_button: true
     };
-    
-    var filterIds = [
+
+    const filterIds = [
         "okay_wig", "influencer", "looks_maxxing", "toothless", "bye_brows",
         "bowling_ball", "blonde_bleached", "beard", "bob_cut", "buns",
         "tatted", "mohawk", "braces", "slimed", "princess",
@@ -481,7 +475,7 @@ if (ua.includes("Locket")) {
         "clown", "easter_bunney_cutout", "easter_chick_cutout", "bearded", "leprechaun",
         "lucky_face", "sweet_hearts", "elf_cutout", "santa_cutout", "frosty"
     ];
-    
+
     obj.entries.camera = JSON.stringify(cameraConfig);
     obj.entries.camera_roll = JSON.stringify(cameraRollConfig);
     obj.entries.video_config = JSON.stringify({
@@ -496,7 +490,7 @@ if (ua.includes("Locket")) {
         free: { maximum_duration: 60000, size: 720, file_type: "mp4", video_codec: "h265" },
         gold: { maximum_duration: 60000, size: 1080, file_type: "mp4", video_codec: "h265" }
     });
-    
+
     Object.assign(obj.entries, {
         live_photos: JSON.stringify({
             capture: true,
@@ -622,7 +616,6 @@ if (ua.includes("Locket")) {
         high_quality_video_playback: "true"
     });
 
-
     // ============================================================
     // 4. BẠN BÈ, GIỚI HẠN & ĐỀ XUẤT KẾT BẠN
     // ============================================================
@@ -636,8 +629,32 @@ if (ua.includes("Locket")) {
         celebrity_inbox_enabled: "true",
         celebrity_vip_qr_redemption_enabled: "true",
         friend_limit_geo_override: JSON.stringify({ experiments: {}, area_code_overrides: {} }),
-        friends_sheet_locket_count_config: JSON.stringify({ items: [ { threshold: 0, icon_name: "heart" }, { threshold: 1, icon_name: "heart.fill" }, { threshold: 10, emoji: "🤍" }, { threshold: 100, emoji: "💛" }, { threshold: 500, emoji: "❤️‍🔥" }, { threshold: 1000, emoji: "🌟🫶🌟" }, { threshold: 2000, emoji: "✨💟✨" }, { threshold: 5000, emoji: "⚡️😵‍💫⚡" }, { threshold: 10000, emoji: "✨⚡️😱⚡✨" } ]}),
-        friend_locket_count_config: JSON.stringify({ items: [ { threshold: 0, icon_name: "heart" }, { threshold: 1, icon_name: "heart.fill" }, { threshold: 10, emoji: "🤍" }, { threshold: 100, emoji: "💛" }, { threshold: 500, emoji: "❤️‍🔥" }, { threshold: 1000, emoji: "✨💗✨" }, { threshold: 2000, emoji: "✨️⭐️✨" }, { threshold: 5000, emoji: "✨💎✨" }, { threshold: 10000, emoji: "✨🔐💛✨" } ]}),
+        friends_sheet_locket_count_config: JSON.stringify({
+            items: [
+                { threshold: 0, icon_name: "heart" },
+                { threshold: 1, icon_name: "heart.fill" },
+                { threshold: 10, emoji: "🤍" },
+                { threshold: 100, emoji: "💛" },
+                { threshold: 500, emoji: "❤️‍🔥" },
+                { threshold: 1000, emoji: "🌟🫶🌟" },
+                { threshold: 2000, emoji: "✨💟✨" },
+                { threshold: 5000, emoji: "⚡️😵‍💫⚡" },
+                { threshold: 10000, emoji: "✨⚡️😱⚡✨" }
+            ]
+        }),
+        friend_locket_count_config: JSON.stringify({
+            items: [
+                { threshold: 0, icon_name: "heart" },
+                { threshold: 1, icon_name: "heart.fill" },
+                { threshold: 10, emoji: "🤍" },
+                { threshold: 100, emoji: "💛" },
+                { threshold: 500, emoji: "❤️‍🔥" },
+                { threshold: 1000, emoji: "✨💗✨" },
+                { threshold: 2000, emoji: "✨️⭐️✨" },
+                { threshold: 5000, emoji: "✨💎✨" },
+                { threshold: 10000, emoji: "✨🔐💛✨" }
+            ]
+        }),
         new_friends_monitoring_enabled: "true",
         improved_friend_suggestions: "false",
         show_friend_suggestions_by_default: "false",
@@ -653,15 +670,14 @@ if (ua.includes("Locket")) {
         signup_allow_skip_add_friends: "true",
         signup_custom_profile_picture: "true",
         user_data_export_enabled: "true",
-        username_suggestions_enabled: "true",
+        username_suggestions_enabled: "true"
     });
-
 
     // ============================================================
     // 5. MOMENTS, STREAK, CHAT & TƯƠNG TÁC
     // ============================================================
     try {
-        var streak = JSON.parse(obj.entries.streak_config || "{}");
+        const streak = JSON.parse(obj.entries.streak_config || "{}");
         streak.minimum_recovery_count = 0;
         streak.minimum_display_count = 0;
         streak.streak_freeze_enabled = true;
@@ -670,7 +686,7 @@ if (ua.includes("Locket")) {
         streak.recovery_window_days = 365;
         obj.entries.streak_config = JSON.stringify(streak);
     } catch (e) {}
-    
+
     Object.assign(obj.entries, {
         moment_views_enabled: "true",
         moment_views_v2: "true",
@@ -726,7 +742,7 @@ if (ua.includes("Locket")) {
         allow_screenshot_saving: "true",
         locket_yearbook_story_sharing_encouraged: "true",
         rollcall_enabled: "true",
-        rollcall_prominent_skip_enabled: "true", 
+        rollcall_prominent_skip_enabled: "true",
         rollcall_comment_actions: "true",
         rollcall_profile_button: "true",
         rollcall_prompt_export_after_share: "true",
@@ -743,13 +759,18 @@ if (ua.includes("Locket")) {
         rollcall_comment_replies: "true",
         rollcall_live_activity_enabled: "true",
         rollcall_memories_streaks_enabled: "true",
+        rollcall_memories: "true",
+        rollcall_profile_memories_enabled: "true",
         emoji_reaction_numeric_text_transition_enabled: "true",
-        rollcall_profile_memories_config: {useBadgeFetchMode: "true", sharePreviews: "true", currentWeekPlaceholder: "true", historyRefreshTTLSeconds: 0}, 
-        rollcall_memories_streaks_enabled: "true", 
+        rollcall_profile_memories_config: JSON.stringify({
+            useBadgeFetchMode: true,
+            sharePreviews: true,
+            currentWeekPlaceholder: true,
+            historyRefreshTTLSeconds: 0
+        })
     });
 
-
-    // ============================================================
+        // ============================================================
     // 6. WIDGET, THÔNG BÁO & GIAO DIỆN (JOURNAL / PROFILE)
     // ============================================================
     Object.assign(obj.entries, {
@@ -757,6 +778,8 @@ if (ua.includes("Locket")) {
         widget_frame_event_max_images: "10",
         widget_badge_enabled: "true",
         widget_badge_v2: "true",
+        widget_frame_profile_menu: "true",
+        widget_frame_event_profile_menu: "true",
         widget_stale_state_enabled: "false",
         widget_last_sent_indicator: "true",
         always_show_widget_in_full_color: "true",
@@ -816,10 +839,11 @@ if (ua.includes("Locket")) {
             feature_popup: true,
             settings_visibility_toggle_enabled: true,
             fetch_ttl_seconds: 86400
-        })
+        }),
+       
     });
 
-    
+
     // ============================================================
     // 7. HỆ THỐNG, CACHE & STORAGE CDN
     // ============================================================
@@ -828,7 +852,7 @@ if (ua.includes("Locket")) {
         cdn_domain_replacements_video: "true",
         storage_bucket: "gs://locket-img",
         storage_bucket_video: "gs://locket-video",
-        storage_bucket_rollcall: "gs://locket-rollcall", 
+        storage_bucket_rollcall: "gs://locket-rollcall",
         image_cache_max_age_sec: "315360000",
         image_cache_max_size: "800000000",
         history_cache_age_days: "3650",
@@ -892,79 +916,79 @@ if (ua.includes("Locket")) {
     const holidayPool = [
         {
             ranges: [["01-01", "01-05"]],
-            item: {"overlay_id":"caption:new_years_day_2027","source":"remote","caption":{"background":{"colors":["#1D2B64","#7F00FF","#E100FF"]},"icon":{"data":"💫","type":"emoji"},"max_lines":1,"text":"Xin chào 2027!","localized_text":{"en":"Xin chào 2027!","vn":"Xin chào 2027!"},"text_color":"#FFFFFF","type":"static_content"}}
+            item: { overlay_id: "caption:new_years_day_2027", source: "remote", caption: { background: { colors: ["#1D2B64", "#7F00FF", "#E100FF"] }, icon: { data: "💫", type: "emoji" }, max_lines: 1, text: "Xin chào 2027!", localized_text: { en: "Xin chào 2027!", vn: "Xin chào 2027!" }, text_color: "#FFFFFF", type: "static_content" } }
         },
         {
             ranges: [["01-01", "01-10"]],
-            item: {"overlay_id":"caption:new_years_day_2027_alternate","source":"remote","caption":{"background":{"colors":["#FF0055","#FF5E00","#FFD000"]},"max_lines":1,"text":"2027","text_color":"#FFFFFF","type":"static_content"}}
+            item: { overlay_id: "caption:new_years_day_2027_alternate", source: "remote", caption: { background: { colors: ["#FF0055", "#FF5E00", "#FFD000"] }, max_lines: 1, text: "2027", text_color: "#FFFFFF", type: "static_content" } }
         },
         {
             ranges: [["01-15", "02-20"]],
-            item: {"overlay_id":"caption:tet_nguyen_dan_2027","source":"remote","caption":{"background":{"colors":["#9B0000","#E52D27","#F7971E"]},"icon":{"data":"🧧","type":"emoji"},"max_lines":1,"text":"Chúc Mừng Năm Mới","localized_text":{"en":"Happy Lunar New Year","vn":"Chúc Mừng Năm Mới"},"text_color":"#FFF3B0","type":"static_content"}}
+            item: { overlay_id: "caption:tet_nguyen_dan_2027", source: "remote", caption: { background: { colors: ["#9B0000", "#E52D27", "#F7971E"] }, icon: { data: "🧧", type: "emoji" }, max_lines: 1, text: "Chúc Mừng Năm Mới", localized_text: { en: "Happy Lunar New Year", vn: "Chúc Mừng Năm Mới" }, text_color: "#FFF3B0", type: "static_content" } }
         },
         {
             ranges: [["02-10", "02-16"]],
-            item: {"overlay_id":"caption:valentine_2027","source":"remote","caption":{"background":{"colors":["#FF0844","#FF5E8E","#FFB199"]},"icon":{"data":"💖","type":"emoji"},"max_lines":1,"text":"Valentine Ấm Áp","localized_text":{"en":"Happy Valentine's Day","vn":"Valentine Ấm Áp"},"text_color":"#FFFFFF","type":"static_content"}}
+            item: { overlay_id: "caption:valentine_2027", source: "remote", caption: { background: { colors: ["#FF0844", "#FF5E8E", "#FFB199"] }, icon: { data: "💖", type: "emoji" }, max_lines: 1, text: "Valentine Ấm Áp", localized_text: { en: "Happy Valentine's Day", vn: "Valentine Ấm Áp" }, text_color: "#FFFFFF", type: "static_content" } }
         },
         {
             ranges: [["03-05", "03-10"]],
-            item: {"overlay_id":"caption:quoc_te_phu_nu_8_3","source":"remote","caption":{"background":{"colors":["#8E2DE2","#DA22FF","#FF6CAB"]},"icon":{"data":"💐","type":"emoji"},"max_lines":1,"text":"Quốc Tế Phụ Nữ 8/3","localized_text":{"en":"Happy Women's Day","vn":"Quốc Tế Phụ Nữ 8/3"},"text_color":"#FFFFFF","type":"static_content"}}
+            item: { overlay_id: "caption:quoc_te_phu_nu_8_3", source: "remote", caption: { background: { colors: ["#8E2DE2", "#DA22FF", "#FF6CAB"] }, icon: { data: "💐", type: "emoji" }, max_lines: 1, text: "Quốc Tế Phụ Nữ 8/3", localized_text: { en: "Happy Women's Day", vn: "Quốc Tế Phụ Nữ 8/3" }, text_color: "#FFFFFF", type: "static_content" } }
         },
         {
             ranges: [["04-01", "04-15"]],
-            item: {"overlay_id":"caption:gio_to_hung_vuong","source":"remote","caption":{"background":{"colors":["#5A0001","#A81C1C","#D4AF37"]},"icon":{"data":"👑","type":"emoji"},"max_lines":1,"text":"Giỗ Tổ Hùng Vương","localized_text":{"en":"Hung Kings Commemoration","vn":"Giỗ Tổ Hùng Vương"},"text_color":"#FFF8DC","type":"static_content"}}
+            item: { overlay_id: "caption:gio_to_hung_vuong", source: "remote", caption: { background: { colors: ["#5A0001", "#A81C1C", "#D4AF37"] }, icon: { data: "👑", type: "emoji" }, max_lines: 1, text: "Giỗ Tổ Hùng Vương", localized_text: { en: "Hung Kings Commemoration", vn: "Giỗ Tổ Hùng Vương" }, text_color: "#FFF8DC", type: "static_content" } }
         },
         {
             ranges: [["04-25", "05-03"]],
-            item: {"overlay_id":"caption:giai_phong_mien_nam_30_4","source":"remote","caption":{"background":{"colors":["#D90429","#7209B7","#0077B6"]},"icon":{"data":"⭐","type":"emoji"},"max_lines":1,"text":"Mừng Ngày Giải Phóng 30/4","localized_text":{"en":"Reunification Day","vn":"Mừng Ngày Giải Phóng 30/4"},"text_color":"#FFE600","type":"static_content"}}
+            item: { overlay_id: "caption:giai_phong_mien_nam_30_4", source: "remote", caption: { background: { colors: ["#D90429", "#7209B7", "#0077B6"] }, icon: { data: "⭐", type: "emoji" }, max_lines: 1, text: "Mừng Ngày Giải Phóng 30/4", localized_text: { en: "Reunification Day", vn: "Mừng Ngày Giải Phóng 30/4" }, text_color: "#FFE600", type: "static_content" } }
         },
         {
             ranges: [["04-28", "05-05"]],
-            item: {"overlay_id":"caption:quoc_te_lao_dong_1_5","source":"remote","caption":{"background":{"colors":["#0F9B0F","#00B09B","#96C93D"]},"icon":{"data":"🌴","type":"emoji"},"max_lines":1,"text":"Quốc Tế Lao Động 1/5","localized_text":{"en":"International Workers' Day","vn":"Quốc Tế Lao Động 1/5"},"text_color":"#FFFFFF","type":"static_content"}}
+            item: { overlay_id: "caption:quoc_te_lao_dong_1_5", source: "remote", caption: { background: { colors: ["#0F9B0F", "#00B09B", "#96C93D"] }, icon: { data: "🌴", type: "emoji" }, max_lines: 1, text: "Quốc Tế Lao Động 1/5", localized_text: { en: "International Workers' Day", vn: "Quốc Tế Lao Động 1/5" }, text_color: "#FFFFFF", type: "static_content" } }
         },
         {
             ranges: [["05-28", "06-05"]],
-            item: {"overlay_id":"caption:quoc_te_thieu_nhi_1_6","source":"remote","caption":{"background":{"colors":["#FF6B6B","#FFD93D","#6BCB77"]},"icon":{"data":"🎈","type":"emoji"},"max_lines":1,"text":"Quốc Tế Thiếu Nhi 1/6","localized_text":{"en":"Children's Day","vn":"Quốc Tế Thiếu Nhi 1/6"},"text_color":"#2B193D","type":"static_content"}}
+            item: { overlay_id: "caption:quoc_te_thieu_nhi_1_6", source: "remote", caption: { background: { colors: ["#FF6B6B", "#FFD93D", "#6BCB77"] }, icon: { data: "🎈", type: "emoji" }, max_lines: 1, text: "Quốc Tế Thiếu Nhi 1/6", localized_text: { en: "Children's Day", vn: "Quốc Tế Thiếu Nhi 1/6" }, text_color: "#2B193D", type: "static_content" } }
         },
         {
             ranges: [["06-01", "08-20"]],
-            item: {"overlay_id":"caption:dieu_trieu_ngay_he","source":"remote","caption":{"background":{"colors":["#0072FF","#00C6FF","#F9D423"]},"icon":{"data":"☀️","type":"emoji"},"max_lines":1,"text":"Xin Chào Mùa Hè","localized_text":{"en":"Hello Summer","vn":"Xin Chào Mùa Hè"},"text_color":"#FFFFFF","type":"static_content"}}
+            item: { overlay_id: "caption:dieu_trieu_ngay_he", source: "remote", caption: { background: { colors: ["#0072FF", "#00C6FF", "#F9D423"] }, icon: { data: "☀️", type: "emoji" }, max_lines: 1, text: "Xin Chào Mùa Hè", localized_text: { en: "Hello Summer", vn: "Xin Chào Mùa Hè" }, text_color: "#FFFFFF", type: "static_content" } }
         },
         {
             ranges: [["08-28", "09-05"]],
-            item: {"overlay_id":"caption:quoc_khanh_2_9","source":"remote","caption":{"background":{"colors":["#800000","#DA251D","#FF4B2B"]},"icon":{"data":"🇻🇳","type":"emoji"},"max_lines":1,"text":"Mừng Quốc Khánh 2/9","localized_text":{"en":"Vietnam National Day","vn":"Mừng Quốc Khánh 2/9"},"text_color":"#FFFF00","type":"static_content"}}
+            item: { overlay_id: "caption:quoc_khanh_2_9", source: "remote", caption: { background: { colors: ["#800000", "#DA251D", "#FF4B2B"] }, icon: { data: "🇻🇳", type: "emoji" }, max_lines: 1, text: "Mừng Quốc Khánh 2/9", localized_text: { en: "Vietnam National Day", vn: "Mừng Quốc Khánh 2/9" }, text_color: "#FFFF00", type: "static_content" } }
         },
         {
             ranges: [["09-10", "09-30"]],
-            item: {"overlay_id":"caption:trung_thu_2027","source":"remote","caption":{"background":{"colors":["#141E30","#3B2667","#BC78EC"]},"icon":{"data":"🥮","type":"emoji"},"max_lines":1,"text":"Tết Trung Thu","localized_text":{"en":"Mid-Autumn Festival","vn":"Tết Trung Thu"},"text_color":"#FFD700","type":"static_content"}}
+            item: { overlay_id: "caption:trung_thu_2027", source: "remote", caption: { background: { colors: ["#141E30", "#3B2667", "#BC78EC"] }, icon: { data: "🥮", type: "emoji" }, max_lines: 1, text: "Tết Trung Thu", localized_text: { en: "Mid-Autumn Festival", vn: "Tết Trung Thu" }, text_color: "#FFD700", type: "static_content" } }
         },
         {
             ranges: [["10-15", "10-23"]],
-            item: {"overlay_id":"caption:phu_nu_viet_nam_20_10","source":"remote","caption":{"background":{"colors":["#C31432","#FF416C","#FF9A9E"]},"icon":{"data":"🌹","type":"emoji"},"max_lines":1,"text":"Phụ Nữ Việt Nam 20/10","localized_text":{"en":"Vietnamese Women's Day","vn":"Phụ Nữ Việt Nam 20/10"},"text_color":"#FFFFFF","type":"static_content"}}
+            item: { overlay_id: "caption:phu_nu_viet_nam_20_10", source: "remote", caption: { background: { colors: ["#C31432", "#FF416C", "#FF9A9E"] }, icon: { data: "🌹", type: "emoji" }, max_lines: 1, text: "Phụ Nữ Việt Nam 20/10", localized_text: { en: "Vietnamese Women's Day", vn: "Phụ Nữ Việt Nam 20/10" }, text_color: "#FFFFFF", type: "static_content" } }
         },
         {
             ranges: [["10-24", "11-02"]],
-            item: {"overlay_id":"caption:halloween_2027","source":"remote","caption":{"background":{"colors":["#0F0502","#4A154B","#E65100"]},"icon":{"data":"https://storage.googleapis.com/locket-public/journal_calendar_assets/holiday_indicators/halloween_indicator%403x.png","source":"url","type":"image"},"max_lines":1,"text":"Halloween","localized_text":{"en":"Halloween","vn":"Halloween"},"text_color":"#FFD180","type":"static_content"}}
+            item: { overlay_id: "caption:halloween_2027", source: "remote", caption: { background: { colors: ["#0F0502", "#4A154B", "#E65100"] }, icon: { data: "https://storage.googleapis.com/locket-public/journal_calendar_assets/holiday_indicators/halloween_indicator%403x.png", source: "url", type: "image" }, max_lines: 1, text: "Halloween", localized_text: { en: "Halloween", vn: "Halloween" }, text_color: "#FFD180", type: "static_content" } }
         },
         {
             ranges: [["11-15", "11-22"]],
-            item: {"overlay_id":"caption:nha_giao_viet_nam_20_11","source":"remote","caption":{"background":{"colors":["#1A2980","#26D0CE"]},"icon":{"data":"🎓","type":"emoji"},"max_lines":1,"text":"Tri Ân Thầy Cô 20/11","localized_text":{"en":"Teacher's Day","vn":"Tri Ân Thầy Cô 20/11"},"text_color":"#FFFFFF","type":"static_content"}}
+            item: { overlay_id: "caption:nha_giao_viet_nam_20_11", source: "remote", caption: { background: { colors: ["#1A2980", "#26D0CE"] }, icon: { data: "🎓", type: "emoji" }, max_lines: 1, text: "Tri Ân Thầy Cô 20/11", localized_text: { en: "Teacher's Day", vn: "Tri Ân Thầy Cô 20/11" }, text_color: "#FFFFFF", type: "static_content" } }
         },
         {
             ranges: [["09-01", "11-30"]],
-            item: {"overlay_id":"caption:autumn_2027","source":"remote","caption":{"background":{"colors":["#B84A27","#E67E22","#F6D365"]},"icon":{"data":"🍂","type":"emoji"},"max_lines":1,"text":"Xin chào Mùa Thu","localized_text":{"en":"Xin chào Mùa Thu","vn":"Xin chào Mùa Thu"},"text_color":"#FFFFFF","type":"static_content"}}
+            item: { overlay_id: "caption:autumn_2027", source: "remote", caption: { background: { colors: ["#B84A27", "#E67E22", "#F6D365"] }, icon: { data: "🍂", type: "emoji" }, max_lines: 1, text: "Xin chào Mùa Thu", localized_text: { en: "Xin chào Mùa Thu", vn: "Xin chào Mùa Thu" }, text_color: "#FFFFFF", type: "static_content" } }
         },
         {
             ranges: [["12-20", "12-23"]],
-            item: {"overlay_id":"caption:christmas_eve_2027","source":"remote","caption":{"background":{"colors":["#0B4834","#1D976C","#93F9B9"]},"icon":{"data":"🕯️","type":"emoji"},"max_lines":1,"text":"Giáng sinh an lành","localized_text":{"en":"Giáng sinh an lành","vn":"Giáng sinh an lành"},"text_color":"#FFFFFF","type":"static_content"}}
+            item: { overlay_id: "caption:christmas_eve_2027", source: "remote", caption: { background: { colors: ["#0B4834", "#1D976C", "#93F9B9"] }, icon: { data: "🕯️", type: "emoji" }, max_lines: 1, text: "Giáng sinh an lành", localized_text: { en: "Giáng sinh an lành", vn: "Giáng sinh an lành" }, text_color: "#FFFFFF", type: "static_content" } }
         },
         {
             ranges: [["12-24", "12-26"]],
-            item: {"overlay_id":"caption:christmas_day_2027","source":"remote","caption":{"background":{"colors":["#B31217","#E52D27","#1B5E20"]},"icon":{"data":"🎄","type":"emoji"},"max_lines":1,"text":"Giáng sinh an lành","localized_text":{"en":"Giáng sinh an lành","vn":"Giáng sinh an lành"},"text_color":"#FFF9C4","type":"static_content"}}
+            item: { overlay_id: "caption:christmas_day_2027", source: "remote", caption: { background: { colors: ["#B31217", "#E52D27", "#1B5E20"] }, icon: { data: "🎄", type: "emoji" }, max_lines: 1, text: "Giáng sinh an lành", localized_text: { en: "Giáng sinh an lành", vn: "Giáng sinh an lành" }, text_color: "#FFF9C4", type: "static_content" } }
         },
         {
             ranges: [["12-29", "12-31"]],
-            item: {"overlay_id":"caption:new_years_eve_2027","source":"remote","caption":{"background":{"colors":["#2C1E05","#B8860B","#F7E98E"]},"icon":{"data":"🥂","type":"emoji"},"max_lines":1,"text":"Xin chào 2027!","localized_text":{"en":"Xin chào 2027!","vn":"Xin chào 2027!"},"text_color":"#FFFDF0","type":"static_content"}}
+            item: { overlay_id: "caption:new_years_eve_2027", source: "remote", caption: { background: { colors: ["#2C1E05", "#B8860B", "#F7E98E"] }, icon: { data: "🥂", type: "emoji" }, max_lines: 1, text: "Xin chào 2027!", localized_text: { en: "Xin chào 2027!", vn: "Xin chào 2027!" }, text_color: "#FFFDF0", type: "static_content" } }
         }
     ];
 
@@ -973,12 +997,7 @@ if (ua.includes("Locket")) {
         source: "remote",
         caption: {
             background: {
-                colors: ["#0F2027", "#203A43", "#2C5364"],
-                image: {
-                    data: "https://public.locketcamera.com/locket-public/overlays/forgotten_island/forgotten_island_bg.png",
-                    source: "url",
-                    type: "image"
-                }
+                colors: ["#0F2027", "#203A43", "#2C5364"]
             },
             max_lines: 1,
             text: "NO MEMORY LEFT BEHIND",
@@ -1058,23 +1077,24 @@ if (ua.includes("Locket")) {
             {
                 section: "GenZ",
                 items: [
-                    {"overlay_id":"caption:genz_chan_bo_nay_di","source":"remote","caption":{"background":{"colors":["#0F2027","#2C1E4A","#00B09B"]},"icon":{"data":"🔫","type":"emoji"},"max_lines":1,"text":"chán bố này đi","text_color":"#7CFFCB","type":"static_content"}},
-                    {"overlay_id":"caption:genz_sao_sao_sao","source":"remote","caption":{"background":{"colors":["#FF416C","#FF9068","#FFE259"]},"icon":{"data":"🤪","type":"emoji"},"max_lines":1,"text":"sao sao sao","text_color":"#1F0A1D","type":"static_content"}},
-                    {"overlay_id":"caption:genz_ngao_a","source":"remote","caption":{"background":{"colors":["#6A11CB","#2575FC","#00F5A0"]},"icon":{"data":"🤡","type":"emoji"},"max_lines":1,"text":"ngáo à","text_color":"#FFFFFF","type":"static_content"}},
-                    {"overlay_id":"caption:genz_ngan","source":"remote","caption":{"background":{"colors":["#232526","#5C5470","#B9B4C7"]},"icon":{"data":"🫠","type":"emoji"},"max_lines":1,"text":"ngẫn","text_color":"#FAF0E6","type":"static_content"}},
-                    {"overlay_id":"caption:genz_thich_thiiii","source":"remote","caption":{"background":{"colors":["#FF0844","#FF6B8B","#FFB199"]},"icon":{"data":"🥰","type":"emoji"},"max_lines":1,"text":"thích thíííí","text_color":"#FFFFFF","type":"static_content"}},
-                    {"overlay_id":"caption:genz_tuat","source":"remote","caption":{"background":{"colors":["#134E5E","#38EF7D","#D4FC79"]},"icon":{"data":"🐶","type":"emoji"},"max_lines":1,"text":"tuất","text_color":"#072418","type":"static_content"}},
-                    {"overlay_id":"caption:genz_ba_khi","source":"remote","caption":{"background":{"colors":["#090909","#4A0E0E","#B8860B"]},"icon":{"data":"👑","type":"emoji"},"max_lines":1,"text":"bá khí","text_color":"#FFE066","type":"static_content"}},
-                    {"overlay_id":"caption:genz_ua_alo","source":"remote","caption":{"background":{"colors":["#4776E6","#8E54E9","#00D2FF"]},"icon":{"data":"🧏‍♀️","type":"emoji"},"max_lines":1,"text":"ủa, alo?","text_color":"#FFF700","type":"static_content"}},
-                    {"overlay_id":"caption:genz_hao_han","source":"remote","caption":{"background":{"colors":["#8E0E00","#F12711","#F5AF19"]},"icon":{"data":"🔥","type":"emoji"},"max_lines":1,"text":"hảo hán","text_color":"#FFFFFF","type":"static_content"}},
-                    {"overlay_id":"caption:genz_bien_ooooi","source":"remote","caption":{"background":{"colors":["#0575E6","#00F260","#4FACFE"]},"icon":{"data":"🌊","type":"emoji"},"max_lines":1,"text":"biển ơiiiiiiiii","text_color":"#FFFFFF","type":"static_content"}},
-                    {"overlay_id":"caption:genz_tuong_love","source":"remote","caption":{"background":{"colors":["#FF4B91","#6C3483","#2C3E50"]},"icon":{"data":"🛵","type":"emoji"},"max_lines":1,"text":"tưởng love hóa ra là lốp","text_color":"#FFFFFF","type":"static_content"}},
-                    {"overlay_id":"caption:genz_xinh_dep","source":"remote","caption":{"background":{"colors":["#F857A6","#FF5858","#FBD786"]},"icon":{"data":"✨","type":"emoji"},"max_lines":1,"text":"xinh đẹp tuyệt vời","text_color":"#3B0918","type":"static_content"}},
-                    {"overlay_id":"caption:genz_ngoan_xinh_yeu","source":"remote","caption":{"background":{"colors":["#C06C84","#F67280","#F8B195"]},"icon":{"data":"🧸","type":"emoji"},"max_lines":1,"text":"ngoan xinh yêu của ai đây","text_color":"#FFFFFF","type":"static_content"}},
-                    {"overlay_id":"caption:genz_tinh_hoa_hoi_tu","source":"remote","caption":{"background":{"colors":["#7F00FF","#E100FF","#FF9900"]},"icon":{"data":"🌟","type":"emoji"},"max_lines":1,"text":"tinh hoa hội tụ","text_color":"#FFFFFF","type":"static_content"}}
+                    { overlay_id: "caption:genz_chan_bo_nay_di", source: "remote", caption: { background: { colors: ["#0F2027", "#2C1E4A", "#00B09B"] }, icon: { data: "🔫", type: "emoji" }, max_lines: 1, text: "chán bố này đi", text_color: "#7CFFCB", type: "static_content" } },
+                    { overlay_id: "caption:genz_sao_sao_sao", source: "remote", caption: { background: { colors: ["#FF416C", "#FF9068", "#FFE259"] }, icon: { data: "🤪", type: "emoji" }, max_lines: 1, text: "sao sao sao", text_color: "#1F0A1D", type: "static_content" } },
+                    { overlay_id: "caption:genz_ngao_a", source: "remote", caption: { background: { colors: ["#6A11CB", "#2575FC", "#00F5A0"] }, icon: { data: "🤡", type: "emoji" }, max_lines: 1, text: "ngáo à", text_color: "#FFFFFF", type: "static_content" } },
+                    { overlay_id: "caption:genz_ngan", source: "remote", caption: { background: { colors: ["#232526", "#5C5470", "#B9B4C7"] }, icon: { data: "🫠", type: "emoji" }, max_lines: 1, text: "ngẫn", text_color: "#FAF0E6", type: "static_content" } },
+                    { overlay_id: "caption:genz_thich_thiiii", source: "remote", caption: { background: { colors: ["#FF0844", "#FF6B8B", "#FFB199"] }, icon: { data: "🥰", type: "emoji" }, max_lines: 1, text: "thích thíííí", text_color: "#FFFFFF", type: "static_content" } },
+                    { overlay_id: "caption:genz_tuat", source: "remote", caption: { background: { colors: ["#134E5E", "#38EF7D", "#D4FC79"] }, icon: { data: "🐶", type: "emoji" }, max_lines: 1, text: "tuất", text_color: "#072418", type: "static_content" } },
+                    { overlay_id: "caption:genz_ba_khi", source: "remote", caption: { background: { colors: ["#090909", "#4A0E0E", "#B8860B"] }, icon: { data: "👑", type: "emoji" }, max_lines: 1, text: "bá khí", text_color: "#FFE066", type: "static_content" } },
+                    { overlay_id: "caption:genz_ua_alo", source: "remote", caption: { background: { colors: ["#4776E6", "#8E54E9", "#00D2FF"] }, icon: { data: "🧏‍♀️", type: "emoji" }, max_lines: 1, text: "ủa, alo?", text_color: "#FFF700", type: "static_content" } },
+                    { overlay_id: "caption:genz_hao_han", source: "remote", caption: { background: { colors: ["#8E0E00", "#F12711", "#F5AF19"] }, icon: { data: "🔥", type: "emoji" }, max_lines: 1, text: "hảo hán", text_color: "#FFFFFF", type: "static_content" } },
+                    { overlay_id: "caption:genz_bien_ooooi", source: "remote", caption: { background: { colors: ["#0575E6", "#00F260", "#4FACFE"] }, icon: { data: "🌊", type: "emoji" }, max_lines: 1, text: "biển ơiiiiiiiii", text_color: "#FFFFFF", type: "static_content" } },
+                    { overlay_id: "caption:genz_tuong_love", source: "remote", caption: { background: { colors: ["#FF4B91", "#6C3483", "#2C3E50"] }, icon: { data: "🛵", type: "emoji" }, max_lines: 1, text: "tưởng love hóa ra là lốp", text_color: "#FFFFFF", type: "static_content" } },
+                    { overlay_id: "caption:genz_xinh_dep", source: "remote", caption: { background: { colors: ["#F857A6", "#FF5858", "#FBD786"] }, icon: { data: "✨", type: "emoji" }, max_lines: 1, text: "xinh đẹp tuyệt vời", text_color: "#3B0918", type: "static_content" } },
+                    { overlay_id: "caption:genz_ngoan_xinh_yeu", source: "remote", caption: { background: { colors: ["#C06C84", "#F67280", "#F8B195"] }, icon: { data: "🧸", type: "emoji" }, max_lines: 1, text: "ngoan xinh yêu của ai đây", text_color: "#FFFFFF", type: "static_content" } },
+                    { overlay_id: "caption:genz_tinh_hoa_hoi_tu", source: "remote", caption: { background: { colors: ["#7F00FF", "#E100FF", "#FF9900"] }, icon: { data: "🌟", type: "emoji" }, max_lines: 1, text: "tinh hoa hội tụ", text_color: "#FFFFFF", type: "static_content" } }
                 ]
             }
         ])
     });
 }
+
 $done({ body: JSON.stringify(obj) });

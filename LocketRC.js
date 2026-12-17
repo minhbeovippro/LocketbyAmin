@@ -179,7 +179,10 @@ if (ua.includes("Locket")) {
             userDataExport: "enabled",
             username_suggestions: "enabled",
             usernameSuggestions: "enabled",
-            create_filter: "disabled"
+            create_filter: "disabled",
+            rollcall_memories:"enabled",
+            rollcall_memories_streaks_enabled: "true",
+            rollcall_profile_memories_enabled: "true"
         }),
         feature_gates_override: JSON.stringify({
             camera_styles: true,
@@ -323,7 +326,10 @@ if (ua.includes("Locket")) {
             user_data_export: "enabled",
             userDataExport: "enabled",
             username_suggestions: "enabled",
-            usernameSuggestions: "enabled"
+            usernameSuggestions: "enabled",
+            rollcall_memories:"enabled",
+            rollcall_memories_streaks_enabled: "true",
+            rollcall_profile_memories_enabled: "true",
         }),
         upsell_features: JSON.stringify({
             app_icon_picker: true,
@@ -424,234 +430,198 @@ if (ua.includes("Locket")) {
     });
     
     // ============================================================
-    // 3. CAMERA, VIDEO, FILTERS & UPLOAD QUALITY (60.0s KỊCH TRẦN HỢP LỆ)
-    // ============================================================
-    var MY_VIDEO_DURATION = 60.0;
-    var durationStr = "60.0";
-    var MAX_UPLOAD_BYTES = 104857600;
-    
-    var cameraConfig = {
-        gold_max_duration: MY_VIDEO_DURATION,
-        goldMaxDuration: MY_VIDEO_DURATION,
-        max_duration: MY_VIDEO_DURATION,
-        maxDuration: MY_VIDEO_DURATION,
-        video_max_duration: MY_VIDEO_DURATION,
-        videoMaxDuration: MY_VIDEO_DURATION,
-        video_duration: MY_VIDEO_DURATION,
-        videoDuration: MY_VIDEO_DURATION,
-        ultra_wide: true,
-        ultraWide: true,
-        volume_button: true,
-        volumeButton: true,
-        flash_button: true,
-        telephoto: true,
-        srgb: true,
-        lanczos: true,
-        hdr: true,
-        hdr_video: true,
-        stabilization: true,
-        fps_60: true,
-        filters: true,
-        effects: true,
-        microphone: true,
-        microphone_enabled: true,
-        sound_enabled: true,
-        quality_mbps: 0.8,
-        qualityMbps: 0.8
-    };
-    
-    var cameraRollConfig = {
-        gold_max_duration: MY_VIDEO_DURATION,
-        goldMaxDuration: MY_VIDEO_DURATION,
-        video_max_duration: MY_VIDEO_DURATION,
-        videoMaxDuration: MY_VIDEO_DURATION,
-        max_duration: MY_VIDEO_DURATION,
-        maxDuration: MY_VIDEO_DURATION,
-        trim_max_duration: MY_VIDEO_DURATION,
-        trimMaxDuration: MY_VIDEO_DURATION,
-        camera_roll_max_duration: MY_VIDEO_DURATION,
-        camera_roll_video_max_duration: MY_VIDEO_DURATION,
-        maximum_duration: MY_VIDEO_DURATION,
-        maximumDuration: MY_VIDEO_DURATION,
-        longer_videos_enabled: true,
-        max_file_size: MAX_UPLOAD_BYTES,
-        max_upload_bytes: MAX_UPLOAD_BYTES,
-        max_size_bytes: MAX_UPLOAD_BYTES,
-        quality_mbps: 1.0,
-        qualityMbps: 1.0,
-        flash_button: true
-    };
-    
-    var filterIds = [
-        "okay_wig", "influencer", "looks_maxxing", "toothless", "bye_brows",
-        "bowling_ball", "blonde_bleached", "beard", "bob_cut", "buns",
-        "tatted", "mohawk", "braces", "slimed", "princess",
-        "disco_lights", "cash_money", "happy_birthday", "cutesy", "sticker_face",
-        "flower_crown", "love_bug", "wedding", "cowboy_cowgirl", "giraffe",
-        "clown", "easter_bunney_cutout", "easter_chick_cutout", "bearded", "leprechaun",
-        "lucky_face", "sweet_hearts", "elf_cutout", "santa_cutout", "frosty"
-    ];
-    
-    obj.entries.camera = JSON.stringify(cameraConfig);
-    obj.entries.camera_roll = JSON.stringify(cameraRollConfig);
-    obj.entries.video_config = JSON.stringify({
-        enabled: true,
-        max_duration: MY_VIDEO_DURATION,
-        recording_duration: MY_VIDEO_DURATION,
-        longer_videos_duration: MY_VIDEO_DURATION,
-        camera_roll_enabled: true,
-        max_length: MY_VIDEO_DURATION
-    });
-    obj.entries.android_camera_video_recording = JSON.stringify({
-        free: { maximum_duration: 60000, size: 720, file_type: "mp4", video_codec: "h265" },
-        gold: { maximum_duration: 60000, size: 1080, file_type: "mp4", video_codec: "h265" }
-    });
-    
-    Object.assign(obj.entries, {
-        live_photos: JSON.stringify({
-            capture: true,
-            video: true,
-            viewing: true,
-            catch_up: true,
-            widget_looping_mode: "never"
-        }),
-        camera_filter_config: JSON.stringify({
-            camera_filter_storage_bucket: "gs://locket-public.locket.camera/filters",
-            allows_custom_filters: true,
-            show_filter_button: true,
-            sheet_enabled: true,
-            open_sheet_immediately: true,
-            bypass_paywall: true,
-            is_gold_required: false,
-            gold_required: false,
-            requires_gold: false,
-            is_free: true,
-            custom_filters_enabled: true,
-            custom_filters_unlocked: true,
-            custom_filter_generation_enabled: true,
-            allows_custom_prompts: true,
-            unlimited_custom_filters: true,
-            max_custom_filters: 9999,
-            custom_filter_quota: 9999,
-            ai_looks_enabled: true,
-            ai_filters_enabled: true,
-            generative_filters_enabled: true,
-            sheet_filters: [
-                { title: { en: "Goofy" }, filter_ids: ["okay_wig", "influencer", "looks_maxxing", "toothless", "bye_brows"] },
-                { title: { en: "Looks" }, filter_ids: ["bowling_ball", "blonde_bleached", "beard", "bob_cut", "buns", "tatted", "mohawk", "braces", "bye_brows"] },
-                { title: { en: "Celebrate" }, filter_ids: ["slimed", "princess", "disco_lights", "cash_money", "happy_birthday"] },
-                { title: { en: "Cute" }, filter_ids: ["cutesy", "sticker_face", "flower_crown", "love_bug"] },
-                { title: { en: "Costumes" }, filter_ids: ["wedding", "cowboy_cowgirl", "giraffe", "clown"] },
-                { title: { en: "Holidays" }, filter_ids: ["easter_bunney_cutout", "easter_chick_cutout", "bearded", "leprechaun", "lucky_face", "sweet_hearts", "elf_cutout", "santa_cutout", "frosty"] }
-            ],
-            picker_filters: filterIds
-        }),
-        capture_classification_config: JSON.stringify({
-            detection: true,
-            debug_caption: false,
-            expanded_sheet_legacy_support: true,
-            display_reaction_suggestions: true
-        }),
-        camera_roll_preview_enabled: "true",
-        camera_roll_video_enabled: "true",
-        camera_roll_video_upload_enabled: "true",
-        internal_camera_roll_video_upload_enabled: "true",
-        longer_camera_roll_videos_enabled: "true",
-        camera_roll_video_max_duration: durationStr,
-        camera_roll_max_duration: durationStr,
-        camera_roll_duration: durationStr,
-        max_video_duration: durationStr,
-        video_max_duration: durationStr,
-        video_trim_max_duration: durationStr,
-        trim_max_duration: durationStr,
-        gold_max_duration: durationStr,
-        goldMaxDuration: durationStr,
-        longer_video_duration: durationStr,
-        longer_videos_duration: durationStr,
-        longer_video_max_duration: durationStr,
-        longer_videos_max_duration: durationStr,
-        video_duration: durationStr,
-        video_record_max_duration: durationStr,
-        video_record_duration: durationStr,
-        max_recorded_duration: durationStr,
-        recording_max_duration: durationStr,
-        recording_duration: durationStr,
-        maximum_duration: durationStr,
-        video_maximum_duration: durationStr,
-        camera_video_maximum_duration: durationStr,
-        video_recording_maximum_duration: durationStr,
-        max_file_size: String(MAX_UPLOAD_BYTES),
-        max_upload_bytes: String(MAX_UPLOAD_BYTES),
-        video_max_size_bytes: String(MAX_UPLOAD_BYTES),
-        video_bitrate_bytes: "8000000",
-        video_quality: "high",
-        video_quality_mbps: "1.0",
-        video_sound_enabled: "true",
-        microphone_enabled: "true",
-        camera_microphone_enabled: "true",
-        audio_session_deactivation_enabled: "true",
-        zoom_enabled: "true",
-        upload_main: "false",
-        upload_main_image_quality: "1.0",
-        upload_main_image_size: "4320",
-        upload_thumbnail_image_quality: "1.0",
-        upload_thumbnail_image_size: "1440",
-        camera_filters_enabled: "true",
-        filter_studio_enabled: "true",
-        camera_filter_button_enabled: "true",
-        ai_filters_enabled: "true",
-        generative_ai_enabled: "true",
-        camera_filter_gold_only: "false",
-        requires_gold_for_filters: "false",
+// 3. CAMERA, VIDEO, FILTERS & UPLOAD QUALITY (60.0s)
+// ============================================================
+var MY_VIDEO_DURATION = 60.0;
+var MAX_UPLOAD_BYTES = 104857600;
+var durationStr = String(MY_VIDEO_DURATION);
+
+var cameraConfig = {
+    max_duration: MY_VIDEO_DURATION,
+    gold_max_duration: MY_VIDEO_DURATION,
+    video_max_duration: MY_VIDEO_DURATION,
+    video_duration: MY_VIDEO_DURATION,
+    ultra_wide: true,
+    volume_button: true,
+    flash_button: true,
+    telephoto: true,
+    srgb: true,
+    lanczos: true,
+    hdr: true,
+    hdr_video: true,
+    stabilization: true,
+    fps_60: true,
+    filters: true,
+    effects: true,
+    microphone: true,
+    microphone_enabled: true,
+    sound_enabled: true,
+    quality_mbps: 0.8
+};
+
+var cameraRollConfig = {
+    max_duration: MY_VIDEO_DURATION,
+    gold_max_duration: MY_VIDEO_DURATION,
+    video_max_duration: MY_VIDEO_DURATION,
+    trim_max_duration: MY_VIDEO_DURATION,
+    camera_roll_max_duration: MY_VIDEO_DURATION,
+    maximum_duration: MY_VIDEO_DURATION,
+    longer_videos_enabled: true,
+    max_file_size: MAX_UPLOAD_BYTES,
+    quality_mbps: 1.0,
+    flash_button: true
+};
+
+var filterIds = [
+    "okay_wig", "influencer", "looks_maxxing", "toothless", "bye_brows",
+    "bowling_ball", "blonde_bleached", "beard", "bob_cut", "buns",
+    "tatted", "mohawk", "braces", "slimed", "princess",
+    "disco_lights", "cash_money", "happy_birthday", "cutesy", "sticker_face",
+    "flower_crown", "love_bug", "wedding", "cowboy_cowgirl", "giraffe",
+    "clown", "easter_bunney_cutout", "easter_chick_cutout", "bearded", "leprechaun",
+    "lucky_face", "sweet_hearts", "elf_cutout", "santa_cutout", "frosty"
+];
+
+obj.entries.camera = JSON.stringify(cameraConfig);
+obj.entries.camera_roll = JSON.stringify(cameraRollConfig);
+obj.entries.video_config = JSON.stringify({
+    enabled: true,
+    max_duration: MY_VIDEO_DURATION,
+    recording_duration: MY_VIDEO_DURATION,
+    longer_videos_duration: MY_VIDEO_DURATION,
+    camera_roll_enabled: true,
+    max_length: MY_VIDEO_DURATION
+});
+obj.entries.android_camera_video_recording = JSON.stringify({
+    free: { maximum_duration: 60000, size: 720, file_type: "mp4", video_codec: "h265" },
+    gold: { maximum_duration: 60000, size: 1080, file_type: "mp4", video_codec: "h265" }
+});
+
+Object.assign(obj.entries, {
+    live_photos: JSON.stringify({
+        capture: true,
+        video: true,
+        viewing: true,
+        catch_up: true,
+        widget_looping_mode: "never"
+    }),
+    camera_filter_config: JSON.stringify({
         camera_filter_storage_bucket: "gs://locket-public.locket.camera/filters",
-        camera_styles_enabled: "true",
-        camera_styles_premium: "false",
-        camera_style_entry: "true",
-        camera_style_library: "true",
-        camera_style_gold_badge: "true",
-        camera_style_lofi: "true",
-        camera_style_cybershot_w80: "true",
-        camera_style_digicam: "true",
-        camera_style_fisheye: "true",
-        camera_style_funsaver: "true",
-        camera_style_instax_mini_12: "true",
-        camera_style_laptop: "true",
-        camera_style_leica_m6: "true",
-        camera_style_polaroid_600: "true",
-        camera_style_quicksnap: "true",
-        camera_style_ricoh_gr_iii: "true",
-        camera_style_super_8: "true",
-        camera_style_vhs: "true",
-        camera_style_polaroid_sx70: "true",
-        camera_style_contax_t2: "true",
-        camera_style_pentax_k1000: "true",
-        camera_style_kodak_portra: "true",
-        camera_style_fujifilm_superia: "true",
-        camera_style_canon_ae1: "true",
-        camera_style_sony_dsc: "true",
-        camera_style_gopro: "true",
-        camera_style_cinema: "true",
-        camera_style_vintage: "true",
-        camera_style_retro: "true",
-        camera_style_ccd: "true",
-        camera_style_film: "true",
-        camera_style_bw: "true",
-        camera_style_tooltip_shown: "true",
-        camera_style_tooltip_tapped: "true",
-        camera_style_upsell: "false",
-        camera_theme_upsell: "false",
-        camera_viewfinder_controls: "true",
-        camera_viewfinder_shop_button_hidden: "false",
-        camera_volume_button_enabled: "true",
-        gold_camera_themes: "true",
-        gold_camera_themes_profile_menu: "true",
-        opened_camera_theme_sheet: "true",
-        attempted_premium_camera_style_capture: "true",
-        camera_hdr_enabled: "true",
-        camera_stabilization_enabled: "true",
-        video_stabilization_enabled: "true",
-        high_quality_video_playback: "true"
-    });
+        allows_custom_filters: true,
+        show_filter_button: true,
+        sheet_enabled: true,
+        open_sheet_immediately: true,
+        bypass_paywall: true,
+        is_gold_required: false,
+        gold_required: false,
+        is_free: true,
+        custom_filters_enabled: true,
+        custom_filters_unlocked: true,
+        custom_filter_generation_enabled: true,
+        allows_custom_prompts: true,
+        unlimited_custom_filters: true,
+        max_custom_filters: 9999,
+        custom_filter_quota: 9999,
+        ai_looks_enabled: true,
+        ai_filters_enabled: true,
+        generative_filters_enabled: true,
+        sheet_filters: [
+            { title: { en: "Goofy" }, filter_ids: ["okay_wig", "influencer", "looks_maxxing", "toothless", "bye_brows"] },
+            { title: { en: "Looks" }, filter_ids: ["bowling_ball", "blonde_bleached", "beard", "bob_cut", "buns", "tatted", "mohawk", "braces", "bye_brows"] },
+            { title: { en: "Celebrate" }, filter_ids: ["slimed", "princess", "disco_lights", "cash_money", "happy_birthday"] },
+            { title: { en: "Cute" }, filter_ids: ["cutesy", "sticker_face", "flower_crown", "love_bug"] },
+            { title: { en: "Costumes" }, filter_ids: ["wedding", "cowboy_cowgirl", "giraffe", "clown"] },
+            { title: { en: "Holidays" }, filter_ids: ["easter_bunney_cutout", "easter_chick_cutout", "bearded", "leprechaun", "lucky_face", "sweet_hearts", "elf_cutout", "santa_cutout", "frosty"] }
+        ],
+        picker_filters: filterIds
+    }),
+    capture_classification_config: JSON.stringify({
+        detection: true,
+        debug_caption: false,
+        expanded_sheet_legacy_support: true,
+        display_reaction_suggestions: true
+    }),
+    camera_roll_preview_enabled: "true",
+    camera_roll_video_enabled: "true",
+    camera_roll_video_upload_enabled: "true",
+    internal_camera_roll_video_upload_enabled: "true",
+    longer_camera_roll_videos_enabled: "true",
+    camera_roll_max_duration: durationStr,
+    max_video_duration: durationStr,
+    video_max_duration: durationStr,
+    trim_max_duration: durationStr,
+    gold_max_duration: durationStr,
+    longer_video_duration: durationStr,
+    video_duration: durationStr,
+    recording_max_duration: durationStr,
+    maximum_duration: durationStr,
+    max_file_size: String(MAX_UPLOAD_BYTES),
+    max_upload_bytes: String(MAX_UPLOAD_BYTES),
+    video_bitrate_bytes: "8000000",
+    video_quality: "high",
+    video_quality_mbps: "1.0",
+    video_sound_enabled: "true",
+    microphone_enabled: "true",
+    camera_microphone_enabled: "true",
+    audio_session_deactivation_enabled: "true",
+    zoom_enabled: "true",
+    upload_main: "false",
+    upload_main_image_quality: "1.0",
+    upload_main_image_size: "4320",
+    upload_thumbnail_image_quality: "1.0",
+    upload_thumbnail_image_size: "1440",
+    camera_filters_enabled: "true",
+    filter_studio_enabled: "true",
+    camera_filter_button_enabled: "true",
+    ai_filters_enabled: "true",
+    generative_ai_enabled: "true",
+    camera_filter_gold_only: "false",
+    camera_filter_storage_bucket: "gs://locket-public.locket.camera/filters",
+    camera_styles_enabled: "true",
+    camera_styles_premium: "false",
+    camera_style_entry: "true",
+    camera_style_library: "true",
+    camera_style_gold_badge: "true",
+    camera_style_lofi: "true",
+    camera_style_cybershot_w80: "true",
+    camera_style_digicam: "true",
+    camera_style_fisheye: "true",
+    camera_style_funsaver: "true",
+    camera_style_instax_mini_12: "true",
+    camera_style_laptop: "true",
+    camera_style_leica_m6: "true",
+    camera_style_polaroid_600: "true",
+    camera_style_quicksnap: "true",
+    camera_style_ricoh_gr_iii: "true",
+    camera_style_super_8: "true",
+    camera_style_vhs: "true",
+    camera_style_polaroid_sx70: "true",
+    camera_style_contax_t2: "true",
+    camera_style_pentax_k1000: "true",
+    camera_style_kodak_portra: "true",
+    camera_style_fujifilm_superia: "true",
+    camera_style_canon_ae1: "true",
+    camera_style_sony_dsc: "true",
+    camera_style_gopro: "true",
+    camera_style_cinema: "true",
+    camera_style_vintage: "true",
+    camera_style_retro: "true",
+    camera_style_ccd: "true",
+    camera_style_film: "true",
+    camera_style_bw: "true",
+    camera_style_upsell: "false",
+    camera_theme_upsell: "false",
+    camera_viewfinder_controls: "true",
+    camera_viewfinder_shop_button_hidden: "false",
+    camera_volume_button_enabled: "true",
+    gold_camera_themes: "true",
+    gold_camera_themes_profile_menu: "true",
+    camera_hdr_enabled: "true",
+    camera_stabilization_enabled: "true",
+    video_stabilization_enabled: "true",
+    high_quality_video_playback: "true"
+});
+
 
     // ============================================================
     // 4. BẠN BÈ, GIỚI HẠN & ĐỀ XUẤT KẾT BẠN
@@ -756,11 +726,11 @@ if (ua.includes("Locket")) {
         allow_screenshot_saving: "true",
         locket_yearbook_story_sharing_encouraged: "true",
         rollcall_enabled: "true",
+        rollcall_prominent_skip_enabled: "true", 
         rollcall_comment_actions: "true",
         rollcall_profile_button: "true",
         rollcall_prompt_export_after_share: "true",
-        rollcall_confirm_skip_tagging: "true",
-        rollcall_skip: "true",
+        rollcall_confirm_skip_tagging: "false",
         rollcall_tap_to_tag_enabled: "true",
         chat_translation_enabled: "true",
         audience_selection_enabled: "true",
@@ -773,7 +743,9 @@ if (ua.includes("Locket")) {
         rollcall_comment_replies: "true",
         rollcall_live_activity_enabled: "true",
         rollcall_memories_streaks_enabled: "true",
-        emoji_reaction_numeric_text_transition_enabled: "true"
+        emoji_reaction_numeric_text_transition_enabled: "true",
+        rollcall_profile_memories_config: {useBadgeFetchMode: "true", sharePreviews: "true", currentWeekPlaceholder: "true", historyRefreshTTLSeconds: 0}, 
+        rollcall_memories_streaks_enabled: "true", 
     });
 
 
@@ -781,6 +753,7 @@ if (ua.includes("Locket")) {
     // 6. WIDGET, THÔNG BÁO & GIAO DIỆN (JOURNAL / PROFILE)
     // ============================================================
     Object.assign(obj.entries, {
+        custom_widget_frames: "enabled",
         widget_frame_event_max_images: "10",
         widget_badge_enabled: "true",
         widget_badge_v2: "true",
@@ -845,6 +818,7 @@ if (ua.includes("Locket")) {
             fetch_ttl_seconds: 86400
         })
     });
+
     
     // ============================================================
     // 7. HỆ THỐNG, CACHE & STORAGE CDN
@@ -854,6 +828,7 @@ if (ua.includes("Locket")) {
         cdn_domain_replacements_video: "true",
         storage_bucket: "gs://locket-img",
         storage_bucket_video: "gs://locket-video",
+        storage_bucket_rollcall: "gs://locket-rollcall", 
         image_cache_max_age_sec: "315360000",
         image_cache_max_size: "800000000",
         history_cache_age_days: "3650",

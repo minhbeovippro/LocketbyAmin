@@ -172,13 +172,6 @@ if (ua.includes("Locket")) {
             layout_picker: "enabled",
             aspect_ratio_picker: "enabled",
             aspect_ratio: "enabled",
-            photobooth: "enabled",
-            photo_booth: "enabled",
-            photobooth_mode: "enabled",
-            photobooth_camera: "enabled",
-            photobooth_strip: "enabled",
-            photobooth_button: "enabled",
-            photobooth_icon: "enabled",
             grid_capture: "enabled",
             camera_timer: "enabled",
             cameraTimer: "enabled",
@@ -399,13 +392,6 @@ if (ua.includes("Locket")) {
             layout_picker: "enabled",
             aspect_ratio_picker: "enabled",
             aspect_ratio: "enabled",
-            photobooth: "enabled",
-            photo_booth: "enabled",
-            photobooth_mode: "enabled",
-            photobooth_camera: "enabled",
-            photobooth_strip: "enabled",
-            photobooth_button: "enabled",
-            photobooth_icon: "enabled",
             grid_capture: "enabled",
             camera_timer: "enabled",
             cameraTimer: "enabled",
@@ -505,7 +491,6 @@ if (ua.includes("Locket")) {
             interval: 2592000,
             profile_banner: true
         }),
-
         history_gold_upsell_slot_config: JSON.stringify({
             appearance_probability: 0,
             uid: "disabled",
@@ -585,7 +570,7 @@ if (ua.includes("Locket")) {
         profile_badge_visible: "true",
         lunar_new_year_app_icon_enabled: "true",
         year_of_the_horse_icon_enabled: "true"
-});
+    });
     
     // ============================================================
     // 2. CHẶN QUẢNG CÁO & TẮT TRACKING (SENTRY)
@@ -647,7 +632,7 @@ if (ua.includes("Locket")) {
         maximum_duration: MY_VIDEO_DURATION,
         longer_videos_enabled: true,
         max_file_size: MAX_UPLOAD_BYTES,
-        quality_mbps: 1.0,
+        quality_mbps: 0.8,
         flash_button: true
     };
     
@@ -672,8 +657,8 @@ if (ua.includes("Locket")) {
         max_length: MY_VIDEO_DURATION
     });
     obj.entries.android_camera_video_recording = JSON.stringify({
-        free: { maximum_duration: 60000, size: 720, file_type: "mp4", video_codec: "h265" },
-        gold: { maximum_duration: 60000, size: 1080, file_type: "mp4", video_codec: "h265" }
+        free: { maximum_duration: 60000, size: 1080, file_type: "mp4", video_codec: "h265" },
+        gold: { maximum_duration: 60000, size: 2048, file_type: "mp4", video_codec: "h265" }
     });
     
     Object.assign(obj.entries, {
@@ -701,8 +686,6 @@ if (ua.includes("Locket")) {
             unlimited_custom_filters: true,
             max_custom_filters: 9999,
             custom_filter_quota: 9999,
-            ai_looks_enabled: true,
-            ai_filters_enabled: true,
             generative_filters_enabled: true,
             sheet_filters: [
                 { title: { en: "Goofy" }, filter_ids: ["okay_wig", "influencer", "looks_maxxing", "toothless", "bye_brows"] },
@@ -788,7 +771,7 @@ if (ua.includes("Locket")) {
         camera_style_ccd: "true",
         camera_style_film: "true",
         camera_style_bw: "true",
-        camera_style_upsell: "false",
+        camera_style_upsell: "true",
         camera_theme_upsell: "false",
         camera_viewfinder_controls: "true",
         camera_viewfinder_shop_button_hidden: "false",
@@ -842,7 +825,7 @@ if (ua.includes("Locket")) {
         // --- Ảnh chụp màn hình & Quyền riêng tư ---
         allow_screenshot_saving: "true",
         anonymous_views_enabled: "true",
-        anti_screenshot_notify: "false",
+        anti_screenshot_notify: "true",
         bypass_screenshot_detection: "true",
         ghost_mode_viewing: "true",
         hide_view_receipt: "true",
@@ -871,7 +854,7 @@ if (ua.includes("Locket")) {
         individual_sharing_enabled: "true",
         post_audience_selection_enabled: "true",
         recipient_selection_enabled: "true",
-        save_moment_without_watermark: "true",
+        save_moment_without_watermark: "false",
         send_to_individual: "true",
         send_to_individual_enabled: "true",
         send_to_self_only_mode: "always_enabled",
@@ -977,7 +960,7 @@ if (ua.includes("Locket")) {
         // --- Rollcall ---
         rollcall_comment_actions: "true",
         rollcall_comment_replies: "true",
-        rollcall_confirm_skip_tagging: "false",
+        rollcall_confirm_skip_tagging: "true",
         rollcall_enabled: "true",
         rollcall_feed_suggestions_variant: "control",
         rollcall_friend_card_display_config: "{\"weights\":{\"new_users_shuffle_friends\":0.2,\"shuffle_friend_suggestions\":0.15,\"new_users\":0.15,\"smart_invite_suggestions\":0.5}}",
@@ -1305,6 +1288,7 @@ if (ua.includes("Locket")) {
                     { overlay_id: "caption:poll", source: "local", caption: { type: "poll" } },
                     { overlay_id: "caption:music", source: "local", caption: { type: "music" } },
                     { overlay_id: "caption:location", source: "local", caption: { type: "location" } },
+                    { overlay_id: "caption:location_star_sign", source: "local_star_sign", caption: { type: "location_star_sign" } },
                     { overlay_id: "caption:weather", source: "local", caption: { type: "weather" } },
                     { overlay_id: "caption:time", source: "local", caption: { type: "time" } },
                     { overlay_id: "caption:streak", source: "local", caption: { type: "streak" } },

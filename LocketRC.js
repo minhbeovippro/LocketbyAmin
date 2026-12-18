@@ -1288,7 +1288,6 @@ if (ua.includes("Locket")) {
                     { overlay_id: "caption:poll", source: "local", caption: { type: "poll" } },
                     { overlay_id: "caption:music", source: "local", caption: { type: "music" } },
                     { overlay_id: "caption:location", source: "local", caption: { type: "location" } },
-                    { overlay_id: "caption:location_star_sign", source: "local_star_sign", caption: { type: "location_star_sign" } },
                     { overlay_id: "caption:weather", source: "local", caption: { type: "weather" } },
                     { overlay_id: "caption:time", source: "local", caption: { type: "time" } },
                     { overlay_id: "caption:streak", source: "local", caption: { type: "streak" } },

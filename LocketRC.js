@@ -220,7 +220,8 @@ if (ua.includes("Locket")) {
             streak_badge: "enabled",
             profile_cover: "enabled",
             profile_cover_photo: "enabled",
-            profile_customization: "enabled"
+            profile_customization: "enabled",
+            
         }),
         feature_gates_override: JSON.stringify({
             camera_styles: true,
@@ -647,10 +648,6 @@ if (ua.includes("Locket")) {
         camera_roll_enabled: true,
         max_length: MY_VIDEO_DURATION
     });
-    obj.entries.android_camera_video_recording = JSON.stringify({
-        free: { maximum_duration: 60000, size: 1080, file_type: "mp4", video_codec: "h265" },
-        gold: { maximum_duration: 60000, size: 2048, file_type: "mp4", video_codec: "h265" }
-    });
     
     Object.assign(obj.entries, {
         live_photos: JSON.stringify({
@@ -808,8 +805,7 @@ if (ua.includes("Locket")) {
         username_suggestions_enabled: "true",
     });
 
-
-    // ============================================================
+     // ============================================================
     // 5. MOMENTS, STREAK, CHAT & TƯƠNG TÁC
     // ============================================================
     Object.assign(obj.entries, {
@@ -905,11 +901,15 @@ if (ua.includes("Locket")) {
         use_reconfigure_items_for_reaction_updates: "true",
         voice_caption_enabled: "true",
         voice_messages_enabled: "true",
-    
+
         // --- Nhóm (Groups) ---
         group_contact_invites_enabled: "true",
         group_creation_enabled: "true",
-        group_scrapbook_config: "{\"enabled\": true, \"locked_state_enabled\": false, \"moment_limit\": 39}",
+        group_scrapbook_config: JSON.stringify({
+            enabled: true,
+            locked_state_enabled: false,
+            moment_limit: 39
+        }),
         groups_enabled: "true",
         groups_feature_mode: "enabled",
         groups_known_moment_ids_enabled: "true",
@@ -917,10 +917,14 @@ if (ua.includes("Locket")) {
         groups_user_limit: "50",
         groups_websocket_url: "wss://api.locketcamera.com/wss_v2/groups",
         websocket_groups_heartbeat_interval: "30.0",
-    
+
         // --- Streak, Kỷ niệm, Lịch & Rewind ---
         begin_time_travel_rewind_v2: "true",
-        birthday_feature_config: "{\"profile_menu\": true, \"prompt_interval\": 1209600, \"show_frame\": true}",
+        birthday_feature_config: JSON.stringify({
+            profile_menu: true,
+            prompt_interval: 1209600,
+            show_frame: true
+        }),
         birthday_frame_enabled: "true",
         birthday_frame_v2_enabled: "true",
         calendar_delete_moment_enabled: "true",
@@ -930,13 +934,27 @@ if (ua.includes("Locket")) {
         is_streak_restore: "true",
         locket_yearbook_enabled: "true",
         locket_yearbook_story_sharing_encouraged: "true",
-        memory_notification_display_config: "{\"calendar_presentation_mode\": \"full\", \"badge_expiration_seconds\": 172800, \"pending_memory_badge\": true}",
+        memory_notification_display_config: JSON.stringify({
+            calendar_presentation_mode: "full",
+            badge_expiration_seconds: 172800,
+            pending_memory_badge: true
+        }),
         memory_notifications_config: "null",
         memory_share_enabled: "true",
         share_birthday: "true",
-        share_history_config: "{ \"prompt_enabled\": true, \"fetching_enabled\": true }",
+        share_history_config: JSON.stringify({
+            prompt_enabled: true,
+            fetching_enabled: true
+        }),
         share_history_prompt_enabled: "false",
-        streak_config: "{\"enabled\": true, \"widget_streak_style\": \"hourglass_spinning\", \"minimum_display_count\": 0, \"calendar_minimum_streak_visualization_count\": 1, \"widget_streak_visibility_setting_enabled\": true, \"minimum_recovery_count\": 1}",
+        streak_config: JSON.stringify({
+            enabled: true,
+            widget_streak_style: "hourglass_spinning",
+            minimum_display_count: 0,
+            calendar_minimum_streak_visualization_count: 1,
+            widget_streak_visibility_setting_enabled: true,
+            minimum_recovery_count: 1
+        }),
         streak_fetch_delay_count_upper_bound: "10",
         streak_freeze_enabled: "true",
         streak_grace_period_days: "365",
@@ -947,26 +965,52 @@ if (ua.includes("Locket")) {
         unlimited_streak_restores: "true",
         year_in_review_enabled: "true",
         yearbook_enabled: "true",
-    
+
         // --- Rollcall ---
         rollcall_comment_actions: "true",
         rollcall_comment_replies: "true",
         rollcall_confirm_skip_tagging: "true",
         rollcall_enabled: "true",
         rollcall_feed_suggestions_variant: "control",
-        rollcall_friend_card_display_config: "{\"weights\":{\"new_users_shuffle_friends\":0.2,\"shuffle_friend_suggestions\":0.15,\"new_users\":0.15,\"smart_invite_suggestions\":0.5}}",
+        rollcall_friend_card_display_config: JSON.stringify({
+            weights: {
+                new_users_shuffle_friends: 0.2,
+                shuffle_friend_suggestions: 0.15,
+                new_users: 0.15,
+                smart_invite_suggestions: 0.5
+            }
+        }),
         rollcall_history_dedup_enabled: "true",
         rollcall_memories_streaks_enabled: "true",
         rollcall_preupload_enabled: "true",
         rollcall_profile_button: "true",
         rollcall_profile_invite_tap_enabled: "true",
-        rollcall_profile_memories_config: "{\"useBadgeFetchMode\":true,\"sharePreviews\":true,\"currentWeekPlaceholder\":true,\"historyRefreshTTLSeconds\":0}",
+        rollcall_profile_memories_config: JSON.stringify({
+            useBadgeFetchMode: true,
+            sharePreviews: true,
+            currentWeekPlaceholder: true,
+            historyRefreshTTLSeconds: 0
+        }),
         rollcall_profile_memories_enabled: "true",
         rollcall_prominent_skip_enabled: "true",
         rollcall_prompt_export_after_share: "true",
-        rollcall_share_templates: "{\"templates\":[\"bold\",\"pop_off\",\"stacking\",\"full_screen\",\"shadow_box\",\"collage\",\"pop_collage\"],\"random_order\":true}",
+        rollcall_share_templates: JSON.stringify({
+            templates: [
+                "bold",
+                "pop_off",
+                "stacking",
+                "full_screen",
+                "shadow_box",
+                "collage",
+                "pop_collage"
+            ],
+            random_order: true
+        }),
         rollcall_tag_friend_mode: "auto",
-        rollcall_tag_friend_sheet_config: "{\"enabled\":true,\"suggestion_mode\":\"all\"}",
+        rollcall_tag_friend_sheet_config: JSON.stringify({
+            enabled: true,
+            suggestion_mode: "all"
+        }),
         rollcall_tap_to_tag_enabled: "true",
         rollcall_upload_cache_control: "public, max-age=604800",
         storage_bucket_rollcall: "gs://locket-rollcall",
@@ -1258,12 +1302,14 @@ if (ua.includes("Locket")) {
     }
 
     Object.assign(obj.entries, {
-        overlay_navigator_enabled: "true",
+        overlay_navigator_enabled: "false",
         overlays_v2_config: JSON.stringify({ suggestions_enabled: true }),
         captions_enabled: "true",
+        caption_interaction_tips_enabled: "false", 
         music_caption_enabled: "true",
         music_caption_song_preview_enabled: "true",
         link_caption_link_enabled: "true",
+        review_caption_location_enabled: "true",
         overlay_dynamic_captions: JSON.stringify([
             "standard", "poll", "color_palette", "review", "music", "location",
             "weather", "time", "streak", "star_sign", "party_time", "locket_count",
@@ -1284,10 +1330,7 @@ if (ua.includes("Locket")) {
                     { overlay_id: "caption:streak", source: "local", caption: { type: "streak" } },
                     { overlay_id: "caption:star_sign", source: "local", caption: { type: "star_sign" } },
                     { overlay_id: "caption:color_palette", source: "local", caption: { type: "color_palette" } },
-                    { overlay_id: "caption:quote", source: "local", caption: { type: "quote" } },
-                    { overlay_id: "caption:breaking_news", source: "local", caption: { type: "breaking_news" } },
-                    { overlay_id: "caption:locket_count", source: "local", caption: { type: "locket_count" } },
-                    { overlay_id: "caption:live", source: "local", caption: { type: "live" } }
+                   { overlay_id: "caption:locket_count", source: "local", caption: { type: "locket_count" } }
                 ]
             },
             {
